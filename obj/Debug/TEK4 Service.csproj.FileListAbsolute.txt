@@ -1,0 +1,56 @@
+C:\Users\Raheem.Haider\source\repos\TEK4UPS\TEK4 Service\bin\Debug\TEK4 Service.exe.config
+C:\Users\Raheem.Haider\source\repos\TEK4UPS\TEK4 Service\bin\Debug\TEK4 Service.exe
+C:\Users\Raheem.Haider\source\repos\TEK4UPS\TEK4 Service\bin\Debug\TEK4 Service.pdb
+C:\Users\Raheem.Haider\source\repos\TEK4UPS\TEK4 Service\obj\Debug\TEK4 Service.csproj.AssemblyReference.cache
+C:\Users\Raheem.Haider\source\repos\TEK4UPS\TEK4 Service\obj\Debug\TEK4 Service.csproj.CoreCompileInputs.cache
+C:\Users\Raheem.Haider\source\repos\TEK4UPS\TEK4 Service\obj\Debug\TEK4 Service.exe
+C:\Users\Raheem.Haider\source\repos\TEK4UPS\TEK4 Service\obj\Debug\TEK4 Service.pdb
+C:\Users\Raheem.Haider\source\repos\TEK4UPS\TEK4 Service\bin\Debug\TEK4 Service.exe.manifest
+C:\Users\Raheem.Haider\source\repos\TEK4UPS\TEK4 Service\bin\Debug\TEK4 Service.application
+C:\Users\Raheem.Haider\source\repos\TEK4UPS\TEK4 Service\obj\Debug\TEK4 Service.exe.manifest
+C:\Users\Raheem.Haider\source\repos\TEK4UPS\TEK4 Service\obj\Debug\TEK4 Service.application
+C:\Users\Raheem.Haider\source\repos\TEK4UPS\TEK4 Service\obj\Debug\TEK4_Service.ProjectInstaller.resources
+C:\Users\Raheem.Haider\source\repos\TEK4UPS\TEK4 Service\obj\Debug\TEK4_Service.Service1.resources
+C:\Users\Raheem.Haider\source\repos\TEK4UPS\TEK4 Service\obj\Debug\TEK4 Service.csproj.GenerateResource.cache
+C:\Users\Raheem.Haider\source\repos\TEK4\TEK4 Service\bin\Debug\TEK4 Service.exe.config
+C:\Users\Raheem.Haider\source\repos\TEK4\TEK4 Service\bin\Debug\TEK4 Service.exe.manifest
+C:\Users\Raheem.Haider\source\repos\TEK4\TEK4 Service\bin\Debug\TEK4 Service.application
+C:\Users\Raheem.Haider\source\repos\TEK4\TEK4 Service\bin\Debug\TEK4 Service.exe
+C:\Users\Raheem.Haider\source\repos\TEK4\TEK4 Service\bin\Debug\TEK4 Service.pdb
+C:\Users\Raheem.Haider\source\repos\TEK4\TEK4 Service\obj\Debug\TEK4 Service.csproj.AssemblyReference.cache
+C:\Users\Raheem.Haider\source\repos\TEK4\TEK4 Service\obj\Debug\TEK4_Service.ProjectInstaller.resources
+C:\Users\Raheem.Haider\source\repos\TEK4\TEK4 Service\obj\Debug\TEK4_Service.Service1.resources
+C:\Users\Raheem.Haider\source\repos\TEK4\TEK4 Service\obj\Debug\TEK4 Service.csproj.GenerateResource.cache
+C:\Users\Raheem.Haider\source\repos\TEK4\TEK4 Service\obj\Debug\TEK4 Service.csproj.CoreCompileInputs.cache
+C:\Users\Raheem.Haider\source\repos\TEK4\TEK4 Service\obj\Debug\TEK4 Service.exe.manifest
+C:\Users\Raheem.Haider\source\repos\TEK4\TEK4 Service\obj\Debug\TEK4 Service.application
+C:\Users\Raheem.Haider\source\repos\TEK4\TEK4 Service\obj\Debug\TEK4 Service.exe
+C:\Users\Raheem.Haider\source\repos\TEK4\TEK4 Service\obj\Debug\TEK4 Service.pdb
+C:\Users\Raheem.Haider\source\repos\TEK4\TEK4\TEK4 Service\bin\Debug\TEK4 Service.exe.config
+C:\Users\Raheem.Haider\source\repos\TEK4\TEK4\TEK4 Service\bin\Debug\TEK4 Service.exe.manifest
+C:\Users\Raheem.Haider\source\repos\TEK4\TEK4\TEK4 Service\bin\Debug\TEK4 Service.application
+C:\Users\Raheem.Haider\source\repos\TEK4\TEK4\TEK4 Service\bin\Debug\TEK4 Service.exe
+C:\Users\Raheem.Haider\source\repos\TEK4\TEK4\TEK4 Service\bin\Debug\TEK4 Service.pdb
+C:\Users\Raheem.Haider\source\repos\TEK4\TEK4\TEK4 Service\obj\Debug\TEK4 Service.csproj.AssemblyReference.cache
+C:\Users\Raheem.Haider\source\repos\TEK4\TEK4\TEK4 Service\obj\Debug\TEK4_Service.ProjectInstaller.resources
+C:\Users\Raheem.Haider\source\repos\TEK4\TEK4\TEK4 Service\obj\Debug\TEK4_Service.Service1.resources
+C:\Users\Raheem.Haider\source\repos\TEK4\TEK4\TEK4 Service\obj\Debug\TEK4 Service.csproj.GenerateResource.cache
+C:\Users\Raheem.Haider\source\repos\TEK4\TEK4\TEK4 Service\obj\Debug\TEK4 Service.csproj.CoreCompileInputs.cache
+C:\Users\Raheem.Haider\source\repos\TEK4\TEK4\TEK4 Service\obj\Debug\TEK4 Service.exe.manifest
+C:\Users\Raheem.Haider\source\repos\TEK4\TEK4\TEK4 Service\obj\Debug\TEK4 Service.application
+C:\Users\Raheem.Haider\source\repos\TEK4\TEK4\TEK4 Service\obj\Debug\TEK4 Service.exe
+C:\Users\Raheem.Haider\source\repos\TEK4\TEK4\TEK4 Service\obj\Debug\TEK4 Service.pdb
+C:\Users\Raheem.Haider\source\repos\TEK4 Service\bin\Debug\TEK4 Service.exe.config
+C:\Users\Raheem.Haider\source\repos\TEK4 Service\bin\Debug\TEK4 Service.exe.manifest
+C:\Users\Raheem.Haider\source\repos\TEK4 Service\bin\Debug\TEK4 Service.application
+C:\Users\Raheem.Haider\source\repos\TEK4 Service\bin\Debug\TEK4 Service.exe
+C:\Users\Raheem.Haider\source\repos\TEK4 Service\bin\Debug\TEK4 Service.pdb
+C:\Users\Raheem.Haider\source\repos\TEK4 Service\obj\Debug\TEK4 Service.csproj.AssemblyReference.cache
+C:\Users\Raheem.Haider\source\repos\TEK4 Service\obj\Debug\TEK4_Service.ProjectInstaller.resources
+C:\Users\Raheem.Haider\source\repos\TEK4 Service\obj\Debug\TEK4_Service.Service1.resources
+C:\Users\Raheem.Haider\source\repos\TEK4 Service\obj\Debug\TEK4 Service.csproj.GenerateResource.cache
+C:\Users\Raheem.Haider\source\repos\TEK4 Service\obj\Debug\TEK4 Service.csproj.CoreCompileInputs.cache
+C:\Users\Raheem.Haider\source\repos\TEK4 Service\obj\Debug\TEK4 Service.exe.manifest
+C:\Users\Raheem.Haider\source\repos\TEK4 Service\obj\Debug\TEK4 Service.application
+C:\Users\Raheem.Haider\source\repos\TEK4 Service\obj\Debug\TEK4 Service.exe
+C:\Users\Raheem.Haider\source\repos\TEK4 Service\obj\Debug\TEK4 Service.pdb

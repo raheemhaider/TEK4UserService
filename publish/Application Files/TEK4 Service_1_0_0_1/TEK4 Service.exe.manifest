@@ -1,0 +1,65 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<asmv1:assembly xsi:schemaLocation="urn:schemas-microsoft-com:asm.v1 assembly.adaptive.xsd" manifestVersion="1.0" xmlns:asmv1="urn:schemas-microsoft-com:asm.v1" xmlns="urn:schemas-microsoft-com:asm.v2" xmlns:asmv2="urn:schemas-microsoft-com:asm.v2" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:co.v1="urn:schemas-microsoft-com:clickonce.v1" xmlns:asmv3="urn:schemas-microsoft-com:asm.v3" xmlns:dsig="http://www.w3.org/2000/09/xmldsig#" xmlns:co.v2="urn:schemas-microsoft-com:clickonce.v2">
+  <asmv1:assemblyIdentity name="TEK4 Service.exe" version="1.0.0.1" publicKeyToken="60a732e8eb5abf70" language="neutral" processorArchitecture="msil" type="win32" />
+  <application />
+  <entryPoint>
+    <assemblyIdentity name="TEK4 Service" version="1.0.0.0" language="neutral" processorArchitecture="msil" />
+    <commandLine file="TEK4 Service.exe" parameters="" />
+  </entryPoint>
+  <trustInfo>
+    <security>
+      <applicationRequestMinimum>
+        <PermissionSet Unrestricted="true" ID="Custom" SameSite="site" />
+        <defaultAssemblyRequest permissionSetReference="Custom" />
+      </applicationRequestMinimum>
+      <requestedPrivileges xmlns="urn:schemas-microsoft-com:asm.v3">
+        <!--
+          UAC Manifest Options
+          If you want to change the Windows User Account Control level replace the
+          requestedExecutionLevel node with one of the following.
+
+        <requestedExecutionLevel  level="asInvoker" uiAccess="false" />
+        <requestedExecutionLevel  level="requireAdministrator" uiAccess="false" />
+        <requestedExecutionLevel  level="highestAvailable" uiAccess="false" />
+
+         If you want to utilize File and Registry Virtualization for backward
+         compatibility then delete the requestedExecutionLevel node.
+    -->
+        <requestedExecutionLevel level="asInvoker" uiAccess="false" />
+      </requestedPrivileges>
+    </security>
+  </trustInfo>
+  <dependency>
+    <dependentOS>
+      <osVersionInfo>
+        <os majorVersion="5" minorVersion="1" buildNumber="2600" servicePackMajor="0" />
+      </osVersionInfo>
+    </dependentOS>
+  </dependency>
+  <dependency>
+    <dependentAssembly dependencyType="preRequisite" allowDelayedBinding="true">
+      <assemblyIdentity name="Microsoft.Windows.CommonLanguageRuntime" version="4.0.30319.0" />
+    </dependentAssembly>
+  </dependency>
+  <dependency>
+    <dependentAssembly dependencyType="install" allowDelayedBinding="true" codebase="TEK4 Service.exe" size="10208">
+      <assemblyIdentity name="TEK4 Service" version="1.0.0.0" language="neutral" processorArchitecture="msil" />
+      <hash>
+        <dsig:Transforms>
+          <dsig:Transform Algorithm="urn:schemas-microsoft-com:HashTransforms.Identity" />
+        </dsig:Transforms>
+        <dsig:DigestMethod Algorithm="http://www.w3.org/2000/09/xmldsig#sha256" />
+        <dsig:DigestValue>NkZEWRdZXI/AfW0YRglnAM2uwTB5asHDbDv8u2jUWSA=</dsig:DigestValue>
+      </hash>
+    </dependentAssembly>
+  </dependency>
+  <file name="TEK4 Service.exe.config" size="184">
+    <hash>
+      <dsig:Transforms>
+        <dsig:Transform Algorithm="urn:schemas-microsoft-com:HashTransforms.Identity" />
+      </dsig:Transforms>
+      <dsig:DigestMethod Algorithm="http://www.w3.org/2000/09/xmldsig#sha256" />
+      <dsig:DigestValue>FihlZtVNgcNyH37Pf0Jtll3jZOm+L55ijXNjtoS2/mo=</dsig:DigestValue>
+    </hash>
+  </file>
+<publisherIdentity name="CN=TEK4-96\Raheem.Haider" issuerKeyHash="22445e5617f2727a0e43f6a06923faa165568c61" /><Signature Id="StrongNameSignature" xmlns="http://www.w3.org/2000/09/xmldsig#"><SignedInfo><CanonicalizationMethod Algorithm="http://www.w3.org/2001/10/xml-exc-c14n#" /><SignatureMethod Algorithm="http://www.w3.org/2000/09/xmldsig#rsa-sha256" /><Reference URI=""><Transforms><Transform Algorithm="http://www.w3.org/2000/09/xmldsig#enveloped-signature" /><Transform Algorithm="http://www.w3.org/2001/10/xml-exc-c14n#" /></Transforms><DigestMethod Algorithm="http://www.w3.org/2000/09/xmldsig#sha256" /><DigestValue>IUyFiK+YZZLVVONUOPsGo/hGPVeANo/u4bwRMOvulwQ=</DigestValue></Reference></SignedInfo><SignatureValue>FLYLu+7t9xKF9iVTkaaW6NT49glsymTWYAe7x9A89rTwsEqusPdzrDdoDrFqxxDMHAXbKP80qrPMAT/mShJsvlhxsRJPlSFES00W0dBx6gkKvaTAmN9BIc7oiL2OS9/8yT0WnqwPlljmIqq7Rsy3jkraXG7PnFcCUy3kM6xyUnk=</SignatureValue><KeyInfo Id="StrongNameKeyInfo"><KeyValue><RSAKeyValue><Modulus>0VicEQDl4crVcaOXsi/f1pOo/qgi5PW/oZMElh02OrI+mY+aenPdH6KYeag5su0mdUvzLtaclYoyRA+moqLdXhk+5W0OUxCZoq6vdOVQAJPq4dzcPmIYXPZmVjLmjvCDlbonZBYyMN5MMPYk6h3mtLnkMwZ2l66MVDFl0qsCHeE=</Modulus><Exponent>AQAB</Exponent></RSAKeyValue></KeyValue><msrel:RelData xmlns:msrel="http://schemas.microsoft.com/windows/rel/2005/reldata"><r:license xmlns:r="urn:mpeg:mpeg21:2003:01-REL-R-NS" xmlns:as="http://schemas.microsoft.com/windows/pki/2005/Authenticode"><r:grant><as:ManifestInformation Hash="0497eeeb3011bce1ee8f3680573d46f8a306fb3854e354d5926598af88854c21" Description="" Url=""><as:assemblyIdentity name="TEK4 Service.exe" version="1.0.0.1" publicKeyToken="60a732e8eb5abf70" language="neutral" processorArchitecture="msil" type="win32" /></as:ManifestInformation><as:SignedBy /><as:AuthenticodePublisher><as:X509SubjectName>CN=TEK4-96\Raheem.Haider</as:X509SubjectName></as:AuthenticodePublisher></r:grant><r:issuer><Signature Id="AuthenticodeSignature" xmlns="http://www.w3.org/2000/09/xmldsig#"><SignedInfo><CanonicalizationMethod Algorithm="http://www.w3.org/2001/10/xml-exc-c14n#" /><SignatureMethod Algorithm="http://www.w3.org/2000/09/xmldsig#rsa-sha256" /><Reference URI=""><Transforms><Transform Algorithm="http://www.w3.org/2000/09/xmldsig#enveloped-signature" /><Transform Algorithm="http://www.w3.org/2001/10/xml-exc-c14n#" /></Transforms><DigestMethod Algorithm="http://www.w3.org/2000/09/xmldsig#sha256" /><DigestValue>8kfEvU7rDdn/qSJTRHB7eqQp/8zSIZP2mnN1vpo0MDQ=</DigestValue></Reference></SignedInfo><SignatureValue>XlEUViM5MdGRORSJ/ON/4zgYAIBJQMqNNHVgy3i9xb64pRLyPQnC5fHz23fvPVazWLNVSenQ8c0nKhl6d+5AUnGBNfUddH4VyX5ABDkdw5G+gcwtHirgiJf1U7+GQ4TKh86qPnObTOYZPHkyOOBohaN3wLonJ1Yei2D5O+baAss=</SignatureValue><KeyInfo><KeyValue><RSAKeyValue><Modulus>0VicEQDl4crVcaOXsi/f1pOo/qgi5PW/oZMElh02OrI+mY+aenPdH6KYeag5su0mdUvzLtaclYoyRA+moqLdXhk+5W0OUxCZoq6vdOVQAJPq4dzcPmIYXPZmVjLmjvCDlbonZBYyMN5MMPYk6h3mtLnkMwZ2l66MVDFl0qsCHeE=</Modulus><Exponent>AQAB</Exponent></RSAKeyValue></KeyValue><X509Data><X509Certificate>MIIB7TCCAVagAwIBAgIQOf/Kt5WTLoRPGypHP5hZNDANBgkqhkiG9w0BAQsFADA1MTMwMQYDVQQDHioAVABFAEsANAAtADkANgBcAFIAYQBoAGUAZQBtAC4ASABhAGkAZABlAHIwHhcNMjYwMjEzMTAwMjAyWhcNMjcwMjEzMTYwMjAyWjA1MTMwMQYDVQQDHioAVABFAEsANAAtADkANgBcAFIAYQBoAGUAZQBtAC4ASABhAGkAZABlAHIwgZ8wDQYJKoZIhvcNAQEBBQADgY0AMIGJAoGBANFYnBEA5eHK1XGjl7Iv39aTqP6oIuT1v6GTBJYdNjqyPpmPmnpz3R+imHmoObLtJnVL8y7WnJWKMkQPpqKi3V4ZPuVtDlMQmaKur3TlUACT6uHc3D5iGFz2ZlYy5o7wg5W6J2QWMjDeTDD2JOod5rS55DMGdpeujFQxZdKrAh3hAgMBAAEwDQYJKoZIhvcNAQELBQADgYEAiaCVnznBOu+/jjDx/93KWueHHq9bWiTvbtBBDtNqIjMwc2hyI8NuGqmfvGUPIEkKZZ86/EXQ+GAHKBbURAPGcV/VFd/5YonJj6FzloN9gmOzy6tkYu7YCL7MwDHTSK+rw0Z3Talp9FSWT1kO5WN6dGuAGEvGciB+P5VuOBXwBxQ=</X509Certificate></X509Data></KeyInfo></Signature></r:issuer></r:license></msrel:RelData></KeyInfo></Signature></asmv1:assembly>
