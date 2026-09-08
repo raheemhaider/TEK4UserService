@@ -2,47 +2,69 @@
 using System.Diagnostics;
 using System.IO;
 using System.IO.Pipes;
+using System.Security.AccessControl;
+using System.Security.Principal;
 using System.ServiceProcess;
 using System.Text;
 using System.Threading;
-using System.Security.AccessControl;
-using System.Security.Principal;
 
 namespace TEK4_Service
 {
     public partial class Service1 : ServiceBase
     {
         private Thread _workerThread;
-        private bool _running = true;
+        private volatile bool _running;
 
-        private readonly string _programFolder = @"C:\TEK4\TEK4Programs";
+        private readonly string _programFolder =
+            @"C:\TEK4\TEK4Programs";
+
+        // CHANGE THIS BEFORE PUBLISHING
+        private const string ServiceSecret =
+            "CHANGE_THIS_TO_A_LONG_RANDOM_SECRET_2026";
+
+        private string _currentRole = "Operator";
 
         public Service1()
         {
             InitializeComponent();
 
-            try
-            {
-                if (!EventLog.SourceExists("TEK4_Service"))
-                    EventLog.CreateEventSource("TEK4_Service", "Application");
-
-                EventLog.Source = "TEK4_Service";
-                EventLog.Log = "Application";
-            }
-            catch { }
+            ServiceName = "TEK4_Service";
         }
 
         protected override void OnStart(string[] args)
         {
-            Directory.CreateDirectory(_programFolder);
-
             _running = true;
+
+            try
+            {
+                if (!Directory.Exists(_programFolder))
+                {
+                    Directory.CreateDirectory(_programFolder);
+                }
+            }
+            catch (Exception ex)
+            {
+                WriteError(
+                    "Unable to create program folder: " +
+                    ex.ToString());
+            }
+
+            WriteInfo("===============================");
+            WriteInfo("TEK4 SERVICE STARTED");
+            WriteInfo(
+                "Running as: " +
+                WindowsIdentity.GetCurrent().Name);
+            WriteInfo(
+                "Protected folder: " +
+                _programFolder);
+            WriteInfo(
+                "Current role: " +
+                _currentRole);
+            WriteInfo("===============================");
 
             _workerThread = new Thread(ListenLoop);
             _workerThread.IsBackground = true;
             _workerThread.Start();
-
-            WriteInfo("TEK4 File Service started.");
         }
 
         protected override void OnStop()
@@ -51,11 +73,16 @@ namespace TEK4_Service
 
             try
             {
-                _workerThread?.Join(2000);
+                if (_workerThread != null)
+                {
+                    _workerThread.Join(2000);
+                }
             }
-            catch { }
+            catch
+            {
+            }
 
-            WriteInfo("TEK4 File Service stopped.");
+            WriteInfo("TEK4 SERVICE STOPPED");
         }
 
         private void ListenLoop()
@@ -64,168 +91,425 @@ namespace TEK4_Service
             {
                 try
                 {
-                    var pipeSecurity = new PipeSecurity();
+                    PipeSecurity pipeSecurity =
+                        new PipeSecurity();
+
                     pipeSecurity.AddAccessRule(
                         new PipeAccessRule(
-                            new SecurityIdentifier(WellKnownSidType.WorldSid, null),
+                            new SecurityIdentifier(
+                                WellKnownSidType.AuthenticatedUserSid,
+                                null),
                             PipeAccessRights.ReadWrite,
                             AccessControlType.Allow));
 
-                    using (var pipe = new NamedPipeServerStream(
-                        "TEK4Pipe",
-                        PipeDirection.In,
-                        1,
-                        PipeTransmissionMode.Message,
-                        PipeOptions.None,
-                        0,
-                        0,
-                        pipeSecurity))
+                    using (NamedPipeServerStream pipe =
+                        new NamedPipeServerStream(
+                            "TEK4SecurityPipe",
+                            PipeDirection.InOut,
+                            1,
+                            PipeTransmissionMode.Byte,
+                            PipeOptions.None,
+                            4096,
+                            4096,
+                            pipeSecurity))
                     {
+                        WriteInfo(
+                            "Waiting for TEK4 client...");
+
                         pipe.WaitForConnection();
 
-                        using (var reader = new StreamReader(pipe, Encoding.UTF8))
+                        WriteInfo(
+                            "TEK4 client connected.");
+
+                        using (StreamReader reader =
+                            new StreamReader(
+                                pipe,
+                                Encoding.UTF8,
+                                false,
+                                4096,
+                                true))
+                        using (StreamWriter writer =
+                            new StreamWriter(
+                                pipe,
+                                new UTF8Encoding(false),
+                                4096,
+                                true))
                         {
-                            string data = reader.ReadLine();
+                            writer.AutoFlush = true;
 
-                            if (string.IsNullOrWhiteSpace(data))
-                                continue;
+                            string request =
+                                reader.ReadLine();
 
-                            // 🔥 COMMAND HANDLING FIRST
-                            if (data.StartsWith("DELETE|"))
+                            if (string.IsNullOrWhiteSpace(request))
                             {
-                                HandleDelete(data);
+                                writer.WriteLine("DENIED");
                                 continue;
                             }
 
-                            if (data.StartsWith("RENAME|"))
-                            {
-                                HandleRename(data);
-                                continue;
-                            }
+                            WriteInfo(
+                                "Request received: " +
+                                request);
 
-                            // =========================
-                            // EXISTING WRITE LOGIC
-                            // =========================
-
-                            int sep = data.IndexOf('|');
-
-                            if (sep <= 0)
-                            {
-                                WriteWarn("Invalid pipe message format");
-                                continue;
-                            }
-
-                            string name = data.Substring(0, sep);
-                            string encoded = data.Substring(sep + 1);
-
-                            string content;
+                            SecurityIdentifier clientSid = null;
+                            string clientName = null;
 
                             try
                             {
-                                byte[] bytes = Convert.FromBase64String(encoded);
-                                content = Encoding.UTF8.GetString(bytes);
+                                pipe.RunAsClient(delegate
+                                {
+                                    WindowsIdentity identity =
+                                        WindowsIdentity.GetCurrent();
+
+                                    if (identity != null)
+                                    {
+                                        clientSid = identity.User;
+                                        clientName = identity.Name;
+                                    }
+                                });
                             }
                             catch (Exception ex)
                             {
-                                WriteError("Base64 decode failed: " + ex.Message);
-                                continue;
+                                WriteError(
+                                    "CLIENT IMPERSONATION FAILED | " +
+                                    ex.ToString());
                             }
 
-                            string path = Path.Combine(_programFolder, name + ".nc");
+                            WriteInfo(
+                                "TEK4 CLIENT WINDOWS USER: " +
+                                (clientName ?? "NULL"));
 
-                            try
-                            {
-                                File.WriteAllText(path, content, new UTF8Encoding(false));
+                            WriteInfo(
+                                "TEK4 CLIENT SID: " +
+                                (clientSid != null
+                                    ? clientSid.Value
+                                    : "NULL"));
 
-                                string preview = content.Length > 100
-                                    ? content.Substring(0, 100)
-                                    : content;
+                            string response =
+                                ProcessRequest(
+                                    request);
 
-                                WriteInfo($"WRITE OK | {name} | {preview.Replace("\n", " ")}");
-                            }
-                            catch (Exception ex)
-                            {
-                                WriteError("File write failed: " + ex.Message);
-                            }
+                            writer.WriteLine(response);
+
+                            WriteInfo(
+                                "Response: " +
+                                response);
                         }
                     }
                 }
                 catch (Exception ex)
                 {
-                    WriteError("Pipe error: " + ex.Message);
+                    if (_running)
+                    {
+                        WriteError(
+                            "PIPE ERROR: " +
+                            ex.ToString());
+                    }
+
                     Thread.Sleep(1000);
                 }
             }
         }
 
-        private void WriteInfo(string msg)
-        {
-            try { EventLog.WriteEntry(msg, EventLogEntryType.Information); } catch { }
-        }
-        private void HandleDelete(string data)
+        private string ProcessRequest(
+    string request)
         {
             try
             {
-                string path = data.Substring("DELETE|".Length);
+                string[] parts =
+                    request.Split('|');
 
-                if (!File.Exists(path))
+                if (parts.Length != 4)
                 {
-                    WriteWarn($"DELETE FAILED | File not found: {path}");
-                    return;
+                    WriteWarn(
+                        "Invalid request format.");
+
+                    return "DENIED";
                 }
 
-                File.Delete(path);
+                string command = parts[0];
+                string secret = parts[1];
+                string role = parts[2];
+                string windowsUsername = parts[3];
 
-                WriteInfo($"DELETE OK | {path}");
+                // -----------------------------------------
+                // SECRET CHECK
+                // -----------------------------------------
+
+                if (!string.Equals(
+                        secret,
+                        ServiceSecret,
+                        StringComparison.Ordinal))
+                {
+                    WriteWarn(
+                        "Authentication failed.");
+
+                    return "DENIED";
+                }
+
+                // -----------------------------------------
+                // NORMALISE ROLE
+                // -----------------------------------------
+
+                role = role.Trim();
+
+                windowsUsername = windowsUsername.Trim();
+
+                SecurityIdentifier userSid;
+
+                try
+                {
+                    NTAccount account =
+                        new NTAccount(windowsUsername);
+
+                    userSid =
+                        (SecurityIdentifier)account.Translate(
+                            typeof(SecurityIdentifier));
+
+                    WriteInfo(
+                        "WINDOWS USER: " +
+                        windowsUsername);
+
+                    WriteInfo(
+                        "WINDOWS USER SID: " +
+                        userSid.Value);
+                }
+                catch (Exception ex)
+                {
+                    WriteError(
+                        "WINDOWS USER SID FAILED | " +
+                        windowsUsername +
+                        " | " +
+                        ex.ToString());
+
+                    return "DENIED";
+                }
+
+                // -----------------------------------------
+                // VALID ROLE
+                // -----------------------------------------
+
+                if (!IsValidRole(role))
+                {
+                    WriteWarn(
+                        "Invalid role received: " +
+                        role);
+
+                    return "DENIED";
+                }
+
+                // -----------------------------------------
+                // SET CURRENT ROLE
+                // -----------------------------------------
+
+                if (string.Equals(
+                        command,
+                        "SETROLE",
+                        StringComparison.OrdinalIgnoreCase))
+                {
+                    _currentRole = role;
+
+                    bool allowWrite =
+                        IsProgramEditingAllowed(role);
+
+                    WriteInfo(
+                        "SETTING PROGRAM FOLDER ACCESS | " +
+                        "Role=" +
+                        _currentRole +
+                        " | AllowWrite=" +
+                        allowWrite);
+
+                    SetProgramFolderAccess(
+                        allowWrite,
+                        userSid);
+
+                    WriteInfo(
+                        "CURRENT ROLE SET: " +
+                        _currentRole +
+                        " | AllowWrite=" +
+                        allowWrite);
+
+                    if (allowWrite)
+                    {
+                        return "ALLOWED";
+                    }
+
+                    return "DENIED";
+                }
+                // -----------------------------------------
+                // CHECK PERMISSION
+                // -----------------------------------------
+
+                if (string.Equals(
+                        command,
+                        "CHECK",
+                        StringComparison.OrdinalIgnoreCase))
+                {
+                    bool allowed =
+                        IsProgramEditingAllowed(role);
+
+                    WriteInfo(
+                        "PERMISSION CHECK | " +
+                        "Role=" + role +
+                        " | Allowed=" + allowed);
+
+                    if (allowed)
+                    {
+                        return "ALLOWED";
+                    }
+
+                    return "DENIED";
+                }
+
+                WriteWarn(
+                    "Unknown command: " +
+                    command);
+
+                return "DENIED";
             }
             catch (Exception ex)
             {
-                WriteError("DELETE FAILED: " + ex.Message);
+                WriteError(
+                    "REQUEST ERROR: " +
+                    ex.ToString());
+
+                return "DENIED";
             }
         }
-        private void WriteWarn(string msg)
-        {
-            try { EventLog.WriteEntry(msg, EventLogEntryType.Warning); } catch { }
-        }
 
-        private void WriteError(string msg)
-        {
-            try { EventLog.WriteEntry(msg, EventLogEntryType.Error); } catch { }
-        }
-        private void HandleRename(string data)
+        private void SetProgramFolderAccess(
+    bool allowWrite,
+    SecurityIdentifier accountSid)
         {
             try
             {
-                var parts = data.Split('|');
+                if (!Directory.Exists(_programFolder))
+                    Directory.CreateDirectory(_programFolder);
 
-                if (parts.Length != 3)
+                if (accountSid == null)
                 {
-                    WriteWarn("RENAME FAILED | Invalid format");
+                    WriteError(
+                        "PROGRAM FOLDER ACCESS FAILED | " +
+                        "Client SID is null.");
+
                     return;
                 }
 
-                string oldPath = parts[1];
-                string newPath = parts[2];
+                DirectorySecurity security =
+                    Directory.GetAccessControl(_programFolder);
 
-                if (!File.Exists(oldPath))
+                FileSystemAccessRule writeRule =
+                    new FileSystemAccessRule(
+                        accountSid,
+                        FileSystemRights.Write |
+                        FileSystemRights.Delete |
+                        FileSystemRights.CreateFiles |
+                        FileSystemRights.CreateDirectories,
+                        InheritanceFlags.ContainerInherit |
+                        InheritanceFlags.ObjectInherit,
+                        PropagationFlags.None,
+                        AccessControlType.Deny);
+
+                security.RemoveAccessRule(writeRule);
+
+                if (!allowWrite)
                 {
-                    WriteWarn($"RENAME FAILED | File not found: {oldPath}");
-                    return;
+                    security.AddAccessRule(writeRule);
                 }
 
-                if (File.Exists(newPath))
-                {
-                    WriteWarn($"RENAME FAILED | Target exists: {newPath}");
-                    return;
-                }
+                Directory.SetAccessControl(
+                    _programFolder,
+                    security);
 
-                File.Move(oldPath, newPath);
-
-                WriteInfo($"RENAME OK | {oldPath} -> {newPath}");
+                WriteInfo(
+                    "PROGRAM FOLDER ACCESS CHANGED | " +
+                    "AllowWrite=" +
+                    allowWrite +
+                    " | UserSID=" +
+                    accountSid.Value);
             }
             catch (Exception ex)
             {
-                WriteError("RENAME FAILED: " + ex.Message);
+                WriteError(
+                    "PROGRAM FOLDER ACCESS FAILED | " +
+                    ex.ToString());
+            }
+        }
+
+        private static bool IsValidRole(string role)
+        {
+            return
+                string.Equals(
+                    role,
+                    "Admin",
+                    StringComparison.OrdinalIgnoreCase)
+                ||
+                string.Equals(
+                    role,
+                    "Engineer",
+                    StringComparison.OrdinalIgnoreCase)
+                ||
+                string.Equals(
+                    role,
+                    "Operator",
+                    StringComparison.OrdinalIgnoreCase)
+                ||
+                string.Equals(
+                    role,
+                    "Maintenance",
+                    StringComparison.OrdinalIgnoreCase);
+        }
+
+        private static bool IsProgramEditingAllowed(
+            string role)
+        {
+            return
+                string.Equals(
+                    role,
+                    "Admin",
+                    StringComparison.OrdinalIgnoreCase)
+                ||
+                string.Equals(
+                    role,
+                    "Engineer",
+                    StringComparison.OrdinalIgnoreCase);
+        }
+
+        private void WriteInfo(string message)
+        {
+            try
+            {
+                EventLog.WriteEntry(
+                    message,
+                    EventLogEntryType.Information);
+            }
+            catch
+            {
+            }
+        }
+
+        private void WriteWarn(string message)
+        {
+            try
+            {
+                EventLog.WriteEntry(
+                    message,
+                    EventLogEntryType.Warning);
+            }
+            catch
+            {
+            }
+        }
+
+        private void WriteError(string message)
+        {
+            try
+            {
+                EventLog.WriteEntry(
+                    message,
+                    EventLogEntryType.Error);
+            }
+            catch
+            {
             }
         }
     }
